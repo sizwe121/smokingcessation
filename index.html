@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Google Fonts for Playfair Display and Lato -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         body {
             font-family: 'Lato', sans-serif; /* Default body font */
@@ -336,7 +338,7 @@
                 </h3>
                 <div class="bg-white p-10 rounded-xl shadow-xl">
                     <p class="text-lg text-gray-700 mb-6 font-lato leading-relaxed">
-                        The "SmokeFreeWits" is a community project, focused on supporting individuals on their journey to quit smoking. We believe in providing accessible resources and encouragement to foster well-being across campus and beyond.
+                        The "SmokeFreeWits" is a community project, focused on supporting individuals on their journey to quit smoking. We believe in providing accessible resources and encouragement to foster well-being for all.
                     </p>
                     <p class="text-lg text-gray-700 font-lato leading-relaxed">
                         As a student-led initiative, we are constantly learning and evolving, striving to offer the best possible support for a smoke-free life. We're excited to see the positive changes we can achieve together!
@@ -470,21 +472,21 @@
             </div>
         </section>
 
-        <!-- New Section: Personalized Motivational Message -->
+        <!-- New Section: Personalized Motivation -->
         <section class="py-20 px-4 bg-gray-50" id="personalized-motivation-section">
             <div class="container mx-auto max-w-4xl text-center">
                 <h3 class="text-3xl md:text-4xl font-bold mb-16 font-playfair text-gray-800">
-                    Your Personalized Motivation
+                    Your Daily Dose of Motivation
                 </h3>
                 <div class="bg-white p-10 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
                     <p class="text-lg text-gray-700 mb-8 font-lato leading-relaxed">
-                        Tell us how you're feeling today, and get a personalized message of encouragement.
+                        Tell us why you're quitting, and get a powerful message to keep you going!
                     </p>
                     <div class="mb-6 text-left">
-                        <label for="feelingInput" class="block text-gray-700 text-sm font-bold mb-2 font-lato">
-                            I'm feeling... (e.g., stressed, proud, struggling, determined)
+                        <label for="quittingMotivationInput" class="block text-gray-700 text-sm font-bold mb-2 font-lato">
+                            My main motivation for quitting is... (e.g., for my health, for my family, to save money)
                         </label>
-                        <textarea id="feelingInput" rows="3" class="shadow-sm appearance-none border border-gray-300 rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-emerald-500 font-lato" placeholder="e.g., a bit down today, really strong, dealing with cravings"></textarea>
+                        <input type="text" id="quittingMotivationInput" class="shadow-sm appearance-none border border-gray-300 rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-emerald-500 font-lato" placeholder="e.g., to feel healthier, for my children, to run a marathon">
                     </div>
                     <button id="generateMotivationBtn" class="bg-emerald-600 text-white px-10 py-4 rounded-full font-bold hover:bg-emerald-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
                         Get My Motivation
@@ -492,6 +494,7 @@
 
                     <div id="motivationResult" class="mt-10 p-6 bg-emerald-50 rounded-lg text-emerald-800 font-bold text-xl text-left hidden shadow-inner">
                         <p id="motivationText" class="font-lato leading-relaxed"></p>
+                        <p id="personalizedGoalDisplay" class="font-lato leading-relaxed mt-4 text-emerald-700 text-base italic"></p>
                     </div>
                 </div>
             </div>
@@ -501,11 +504,11 @@
         <section class="py-20 px-4 bg-gray-100" id="craving-buster-tip-section">
             <div class="container mx-auto max-w-4xl text-center">
                 <h3 class="text-3xl md:text-4xl font-bold mb-16 font-playfair text-gray-800">
-                    Quick Craving Buster
+                    Quick Craving Buster Tip
                 </h3>
                 <div class="bg-white p-10 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
                     <p class="text-lg text-gray-700 mb-8 font-lato leading-relaxed">
-                        Need a quick tip to beat that craving? Click the button below for a helpful strategy.
+                        When a craving hits, you need a quick strategy. Get an instant tip here!
                     </p>
                     <button id="generateCravingTipBtn" class="bg-emerald-600 text-white px-10 py-4 rounded-full font-bold hover:bg-emerald-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
                         Generate Craving Tip
@@ -517,52 +520,54 @@
             </div>
         </section>
 
-        <!-- New Section: Customized Quit Plan Generator -->
+        <!-- New Section: Customized Quit Plan Generator - Now a Guide -->
         <section class="py-20 px-4 bg-gray-50" id="quit-plan-generator-section">
             <div class="container mx-auto max-w-4xl text-center">
                 <h3 class="text-3xl md:text-4xl font-bold mb-16 font-playfair text-gray-800">
-                    Your Personalized Quit Plan
+                    Crafting Your Personalized Quit Plan
                 </h3>
                 <div class="bg-white p-10 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
                     <p class="text-lg text-gray-700 mb-8 font-lato leading-relaxed">
-                        Let's create a quit plan just for you! Tell us a bit about your habits.
+                        A successful quit journey starts with a solid plan. Here's a guide to help you build one that works for YOU.
                     </p>
-                    <div class="mb-6 text-left">
-                        <label for="packsPerDayQuitPlan" class="block text-gray-700 text-sm font-bold mb-2 font-lato">
-                            Packs per day you currently smoke:
-                        </label>
-                        <input type="number" id="packsPerDayQuitPlan" value="1" min="0" step="0.5" class="shadow-sm appearance-none border border-gray-300 rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-emerald-500 font-lato">
-                    </div>
-                    <div class="mb-6 text-left">
-                        <label for="yearsSmoking" class="block text-gray-700 text-sm font-bold mb-2 font-lato">
-                            Years you've been smoking:
-                        </label>
-                        <input type="number" id="yearsSmoking" value="5" min="0" step="1" class="shadow-sm appearance-none border border-gray-300 rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-emerald-500 font-lato">
-                    </div>
-                    <div class="mb-6 text-left">
-                        <label for="mainTriggers" class="block text-gray-700 text-sm font-bold mb-2 font-lato">
-                            What are your main smoking triggers? (e.g., stress, coffee, after meals)
-                        </label>
-                        <textarea id="mainTriggers" rows="2" class="shadow-sm appearance-none border border-gray-300 rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-emerald-500 font-lato" placeholder="e.g., stress, coffee breaks, after meals, social gatherings"></textarea>
-                    </div>
-                    <div class="mb-8 text-left">
-                        <label for="preferredMethod" class="block text-gray-700 text-sm font-bold mb-2 font-lato">
-                            Preferred quitting method:
-                        </label>
-                        <select id="preferredMethod" class="shadow-sm appearance-none border border-gray-300 rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-emerald-500 font-lato">
-                            <option value="cold turkey">Cold Turkey (stop all at once)</option>
-                            <option value="gradual reduction">Gradual Reduction</option>
-                            <option value="nicotine replacement therapy">Nicotine Replacement Therapy (NRT)</option>
-                            <option value="medication">Medication (with doctor's advice)</option>
-                            <option value="other">Other (please specify in triggers)</option>
-                        </select>
-                    </div>
-                    <button id="generateQuitPlanBtn" class="bg-emerald-600 text-white px-10 py-4 rounded-full font-bold hover:bg-emerald-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
-                        Generate My Plan
+                    <button id="showQuitPlanGuideBtn" class="bg-emerald-600 text-white px-10 py-4 rounded-full font-bold hover:bg-emerald-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        Show Me the Guide
                     </button>
 
-                    <div id="quitPlanResult" class="mt-10 p-6 bg-emerald-50 rounded-lg text-emerald-800 font-bold text-xl text-left hidden shadow-inner">
-                        <p id="quitPlanText" class="font-lato leading-relaxed"></p>
+                    <div id="quitPlanResult" class="mt-10 p-6 bg-emerald-50 rounded-lg text-emerald-800 text-left hidden shadow-inner">
+                        <h4 class="text-2xl font-bold mb-4 font-playfair text-emerald-900">Your Essential Quit Plan Steps:</h4>
+                        <ul class="list-disc list-inside text-lg text-gray-700 space-y-4 font-lato leading-relaxed">
+                            <li>
+                                <span class="font-bold text-emerald-800">Set a Quit Date:</span> Choose a specific day within the next 2 weeks. Mark it on your calendar! This gives you time to prepare without losing motivation.
+                            </li>
+                            <li>
+                                <span class="font-bold text-emerald-800">Identify Your Triggers:</span> What makes you want to smoke? Stress, coffee, after meals, certain people, or places? Make a list and think about how you'll avoid or cope with each one.
+                            </li>
+                            <li>
+                                <span class="font-bold text-emerald-800">Develop Coping Strategies:</span> For each trigger, have a plan. Instead of smoking, what will you do? Drink water, chew gum, go for a walk, call a friend, do deep breathing? Practice these.
+                            </li>
+                            <li>
+                                <span class="font-bold text-emerald-800">Seek Support:</span> Tell friends and family about your quit date. Ask them for support and to avoid smoking around you. Consider joining a support group or talking to a healthcare professional.
+                            </li>
+                            <li>
+                                <span class="font-bold text-emerald-800">Remove Smoking Reminders:</span> Get rid of all cigarettes, ashtrays, lighters, and anything that reminds you of smoking from your home, car, and workplace.
+                            </li>
+                            <li>
+                                <span class="font-bold text-emerald-800">Consider Nicotine Replacement Therapy (NRT) or Medication:</span> Products like patches, gum, lozenges, inhalers, or prescription medications can significantly reduce withdrawal symptoms. Discuss options with a doctor or pharmacist.
+                            </li>
+                            <li>
+                                <span class="font-bold text-emerald-800">Stay Hydrated and Active:</span> Drink plenty of water. Regular physical activity helps manage stress and improve mood.
+                            </li>
+                            <li>
+                                <span class="font-bold text-emerald-800">Reward Yourself:</span> Plan non-smoking rewards for reaching milestones. Use the money you save from not smoking!
+                            </li>
+                            <li>
+                                <span class="font-bold text-emerald-800">Don't Give Up if You Slip:</span> A slip is not a relapse. Learn from it, get back on track immediately, and don't let it derail your entire journey.
+                            </li>
+                        </ul>
+                        <p class="text-lg text-gray-700 mt-8 font-lato leading-relaxed">
+                            Remember, this is *your* journey. Tailor these steps to fit your life, and be kind to yourself along the way. Every step forward is a victory!
+                        </p>
                     </div>
                 </div>
             </div>
@@ -686,87 +691,93 @@
             </div>
         </section>
 
-        <!-- Existing Sections Below -->
-        <section class="py-20 px-4 bg-gray-100" id="savings-calculator-section">
-            <div class="container mx-auto max-w-4xl text-center">
+        <!-- Combined Savings Calculator and Progress Tracker into a Dashboard -->
+        <section class="py-20 px-4 bg-gray-100" id="progress-and-savings-dashboard">
+            <div class="container mx-auto max-w-5xl text-center">
                 <h3 class="text-3xl md:text-4xl font-bold mb-16 font-playfair text-gray-800">
-                    Crunch the Numbers: Your Savings!
+                    Your Smoke-Free Progress & Savings Dashboard
                 </h3>
-                <div class="bg-white p-10 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                    <p class="text-lg text-gray-700 mb-8 font-lato leading-relaxed">
-                        Curious how much cash you'll pocket by ditching cigarettes? It's probably more than you think!
-                    </p>
-                    <div class="mb-6 text-left">
-                        <label for="packsPerDay" class="block text-gray-700 text-sm font-bold mb-2 font-lato">
-                            Packs of cigarettes you smoke per day:
-                        </label>
-                        <input type="number" id="packsPerDay" value="1" min="0" step="0.5" class="shadow-sm appearance-none border border-gray-300 rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-emerald-500 font-lato">
-                    </div>
-                    <div class="mb-8 text-left">
-                        <label for="costPerPack" class="block text-gray-700 text-sm font-bold mb-2 font-lato">
-                            Cost per pack (in Rands):
-                        </label>
-                        <input type="number" id="costPerPack" value="50" min="0" step="1" class="shadow-sm appearance-none border border-gray-300 rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-emerald-500 font-lato">
-                    </div>
-                    <button id="calculateSavings" class="bg-emerald-600 text-white px-10 py-4 rounded-full font-bold hover:bg-emerald-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
-                        Calculate My Savings
-                    </button>
-
-                    <div id="savingsResult" class="mt-10 p-6 bg-emerald-50 rounded-lg text-emerald-800 font-bold text-xl text-left hidden shadow-inner">
-                        <p class="mb-3">Daily Savings: <span id="daily-savings">R0.00</span></p>
-                        <p class="mb-3">Weekly Savings: <span id="weekly-savings">R0.00</span></p>
-                        <p class="mb-3">Monthly Savings: <span id="monthly-savings">R0.00</span></p>
-                        <p>Yearly Savings: <span id="yearly-savings">R0.00</span></p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Existing Sections Below -->
-        <section class="py-20 px-4 bg-gray-50" id="progress-tracker-section">
-            <div class="container mx-auto max-w-4xl text-center">
-                <h3 class="text-3xl md:text-4xl font-bold text-center mb-16 font-playfair text-gray-800">
-                    Your Smoke-Free Victory Tracker
-                </h3>
-                <div class="bg-white p-10 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                    <p class="text-lg text-gray-700 mb-8 font-lato leading-relaxed">
-                        See how long you've been smoke-free and celebrate every single milestone!
-                    </p>
-                    <div class="mb-6 text-left">
-                        <label for="quitDate" class="block text-gray-700 text-sm font-bold mb-2 font-lato">
-                            When did you ditch the cigarettes?
-                        </label>
-                        <input type="date" id="quitDate" class="shadow-sm appearance-none border border-gray-300 rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-emerald-500 font-lato">
-                    </div>
-                    <button id="trackProgress" class="bg-emerald-600 text-white px-10 py-4 rounded-full font-bold hover:bg-emerald-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
-                        Track My Progress
-                    </button>
-
-                    <div id="progressResult" class="mt-10 p-6 bg-emerald-50 rounded-lg text-emerald-800 font-bold text-xl text-left hidden shadow-inner">
-                        <p class="mb-3">Time Smoke-Free:</p>
-                        <p class="ml-6"><span id="days-free">0</span> days</p>
-                        <p class="ml-6"><span id="hours-free">0</span> hours</p>
-                        <p class="ml-6"><span id="minutes-free">0</span> minutes</p>
-                        <p class="ml-6"><span id="seconds-free">0</span> seconds</p>
-                        <p class="mt-6 text-center text-base text-gray-600 font-normal">
-                            (Updates every second!)
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <!-- Progress Tracker Card -->
+                    <div class="bg-white p-10 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <h4 class="text-2xl font-bold mb-8 font-playfair text-emerald-600">
+                            Smoke-Free Victory Tracker
+                        </h4>
+                        <p class="text-lg text-gray-700 mb-8 font-lato leading-relaxed">
+                            See how long you've been smoke-free and celebrate every single milestone!
                         </p>
+                        <div class="mb-6 text-left">
+                            <label for="quitDate" class="block text-gray-700 text-sm font-bold mb-2 font-lato">
+                                When did you ditch the cigarettes?
+                            </label>
+                            <input type="date" id="quitDate" class="shadow-sm appearance-none border border-gray-300 rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-emerald-500 font-lato">
+                        </div>
+                        <button id="trackProgress" class="bg-emerald-600 text-white px-10 py-4 rounded-full font-bold hover:bg-emerald-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                            Track My Progress
+                        </button>
+
+                        <div id="progressResult" class="mt-10 p-6 bg-emerald-50 rounded-lg text-emerald-800 font-bold text-xl text-left hidden shadow-inner">
+                            <p class="mb-3">Time Smoke-Free:</p>
+                            <p class="ml-6"><span id="days-free">0</span> days</p>
+                            <p class="ml-6"><span id="hours-free">0</span> hours</p>
+                            <p class="ml-6"><span id="minutes-free">0</span> minutes</p>
+                            <p class="ml-6"><span id="seconds-free">0</span> seconds</p>
+                            <p class="mt-6 text-center text-base text-gray-600 font-normal">
+                                (Updates every second!)
+                            </p>
+                        </div>
+                        <div id="healthBenefits" class="mt-8 p-6 bg-emerald-100 rounded-lg text-emerald-800 text-left hidden shadow-inner">
+                            <h4 class="text-xl font-bold mb-4">Health Milestones:</h4>
+                            <ul class="list-disc list-inside text-base text-gray-700 space-y-2">
+                                <li id="benefit-20min" class="hidden"><i class="fas fa-check-circle mr-3 text-emerald-600"></i><span class="font-bold">20 minutes:</span> Heart rate and blood pressure drop.</li>
+                                <li id="benefit-12hours" class="hidden"><i class="fas fa-check-circle mr-3 text-emerald-600"></i><span class="font-bold">12 hours:</span> Carbon monoxide level in your blood drops to normal.</li>
+                                <li id="benefit-2weeks" class="hidden"><i class="fas fa-check-circle mr-3 text-emerald-600"></i><span class="font-bold">2-12 weeks:</span> Circulation improves and lung function increases.</li>
+                                <li id="benefit-1month" class="hidden"><i class="fas fa-check-circle mr-3 text-emerald-600"></i><span class="font-bold">1-9 months:</span> Coughing and shortness of breath decrease.</li>
+                                <li id="benefit-1year" class="hidden"><i class="fas fa-check-circle mr-3 text-emerald-600"></i><span class="font-bold">1 year:</span> Risk of coronary heart disease is half that of a smoker.</li>
+                                <li id="benefit-5years" class="hidden"><i class="fas fa-check-circle mr-3 text-emerald-600"></i><span class="font-bold">5 years:</span> Stroke risk is reduced to that of a nonsmoker.</li>
+                                <li id="benefit-10years" class="hidden"><i class="fas fa-check-circle mr-3 text-emerald-600"></i><span class="font-bold">10 years:</span> Risk of lung cancer is about half that of a smoker.</li>
+                            </ul>
+                        </div>
                     </div>
-                    <div id="healthBenefits" class="mt-8 p-6 bg-emerald-100 rounded-lg text-emerald-800 text-left hidden shadow-inner">
-                        <h4 class="text-xl font-bold mb-4">Health Milestones:</h4>
-                        <ul class="list-disc list-inside text-base text-gray-700 space-y-2">
-                            <li id="benefit-20min" class="hidden"><i class="fas fa-check-circle mr-3 text-emerald-600"></i><span class="font-bold">20 minutes:</span> Heart rate and blood pressure drop.</li>
-                            <li id="benefit-12hours" class="hidden"><i class="fas fa-check-circle mr-3 text-emerald-600"></i><span class="font-bold">12 hours:</span> Carbon monoxide level in your blood drops to normal.</li>
-                            <li id="benefit-2weeks" class="hidden"><i class="fas fa-check-circle mr-3 text-emerald-600"></i><span class="font-bold">2-12 weeks:</span> Circulation improves and lung function increases.</li>
-                            <li id="benefit-1month" class="hidden"><i class="fas fa-check-circle mr-3 text-emerald-600"></i><span class="font-bold">1-9 months:</span> Coughing and shortness of breath decrease.</li>
-                            <li id="benefit-1year" class="hidden"><i class="fas fa-check-circle mr-3 text-emerald-600"></i><span class="font-bold">1 year:</span> Risk of coronary heart disease is half that of a smoker.</li>
-                            <li id="benefit-5years" class="hidden"><i class="fas fa-check-circle mr-3 text-emerald-600"></i><span class="font-bold">5 years:</span> Stroke risk is reduced to that of a nonsmoker.</li>
-                            <li id="benefit-10years" class="hidden"><i class="fas fa-check-circle mr-3 text-emerald-600"></i><span class="font-bold">10 years:</span> Risk of lung cancer is about half that of a smoker.</li>
-                        </ul>
+
+                    <!-- Savings Calculator Card -->
+                    <div class="bg-white p-10 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <h4 class="text-2xl font-bold mb-8 font-playfair text-emerald-600">
+                            Crunch the Numbers: Your Savings!
+                        </h4>
+                        <p class="text-lg text-gray-700 mb-8 font-lato leading-relaxed">
+                            Curious how much cash you'll pocket by ditching cigarettes? It's probably more than you think!
+                        </p>
+                        <div class="mb-6 text-left">
+                            <label for="packsPerDay" class="block text-gray-700 text-sm font-bold mb-2 font-lato">
+                                Packs of cigarettes you smoke per day:
+                            </label>
+                            <input type="number" id="packsPerDay" value="1" min="0" step="0.5" class="shadow-sm appearance-none border border-gray-300 rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-emerald-500 font-lato">
+                        </div>
+                        <div class="mb-8 text-left">
+                            <label for="costPerPack" class="block text-gray-700 text-sm font-bold mb-2 font-lato">
+                                Cost per pack (in Rands):
+                            </label>
+                            <input type="number" id="costPerPack" value="50" min="0" step="1" class="shadow-sm appearance-none border border-gray-300 rounded-md w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-emerald-500 font-lato">
+                        </div>
+                        <button id="calculateSavings" class="bg-emerald-600 text-white px-10 py-4 rounded-full font-bold hover:bg-emerald-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                            Calculate My Savings
+                        </button>
+
+                        <div id="savingsResult" class="mt-10 p-6 bg-emerald-50 rounded-lg text-emerald-800 font-bold text-xl text-left hidden shadow-inner">
+                            <p class="mb-3">Daily Savings: <span id="daily-savings">R0.00</span></p>
+                            <p class="mb-3">Weekly Savings: <span id="weekly-savings">R0.00</span></p>
+                            <p class="mb-3">Monthly Savings: <span id="monthly-savings">R0.00</span></p>
+                            <p>Yearly Savings: <span id="yearly-savings">R0.00</span></p>
+                        </div>
+                        <div class="mt-8">
+                            <canvas id="savingsChart"></canvas>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
+
 
         <section class="py-20 px-4 bg-blue-950 text-white" id="support">
             <div class="container mx-auto text-center max-w-4xl">
@@ -774,7 +785,7 @@
                     Ready to Start Your Smoke-Free Adventure?
                 </h3>
                 <p class="text-xl text-white mb-10 font-lato opacity-90 leading-relaxed">
-                    Join your fellow students in taking that first exciting step towards a healthier campus life.
+                    Join others in taking that first exciting step towards a healthier life.
                 </p>
                 <a href="#daily-plan-section" class="inline-block bg-emerald-600 text-white px-10 py-4 rounded-full font-bold hover:bg-emerald-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
                     Get Started Now
@@ -1002,6 +1013,78 @@
             const weeklySavingsSpan = document.getElementById('weekly-savings');
             const monthlySavingsSpan = document.getElementById('monthly-savings');
             const yearlySavingsSpan = document.getElementById('yearly-savings');
+            const savingsChartCanvas = document.getElementById('savingsChart');
+            let savingsChart; // To hold the Chart.js instance
+
+            function updateSavingsChart(dailySavings) {
+                const labels = ['Week 1', 'Month 1', 'Month 3', 'Month 6', 'Year 1'];
+                const data = [
+                    dailySavings * 7,
+                    dailySavings * (365 / 12),
+                    dailySavings * (365 / 12) * 3,
+                    dailySavings * (365 / 12) * 6,
+                    dailySavings * 365
+                ];
+
+                if (savingsChart) {
+                    savingsChart.data.labels = labels;
+                    savingsChart.data.datasets[0].data = data;
+                    savingsChart.update();
+                } else {
+                    savingsChart = new Chart(savingsChartCanvas, {
+                        type: 'bar',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: 'Potential Savings (Rands)',
+                                data: data,
+                                backgroundColor: [
+                                    'rgba(16, 185, 129, 0.7)', // emerald-500
+                                    'rgba(52, 211, 153, 0.7)', // emerald-400
+                                    'rgba(110, 231, 183, 0.7)', // emerald-300
+                                    'rgba(167, 243, 208, 0.7)', // emerald-200
+                                    'rgba(209, 250, 229, 0.7)'  // emerald-100
+                                ],
+                                borderColor: [
+                                    'rgba(16, 185, 129, 1)',
+                                    'rgba(52, 211, 153, 1)',
+                                    'rgba(110, 231, 183, 1)',
+                                    'rgba(167, 243, 208, 1)',
+                                    'rgba(209, 250, 229, 1)'
+                                ],
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        callback: function(value) {
+                                            return 'R' + value.toFixed(2);
+                                        }
+                                    }
+                                }
+                            },
+                            plugins: {
+                                legend: {
+                                    display: false
+                                },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            return context.dataset.label + ': R' + context.parsed.y.toFixed(2);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+
 
             calculateSavingsBtn.addEventListener('click', function() {
                 const originalButtonText = calculateSavingsBtn.innerHTML;
@@ -1030,6 +1113,7 @@
                 yearlySavingsSpan.textContent = `R${yearlySavings.toFixed(2)}`;
 
                 savingsResultDiv.classList.remove('hidden');
+                updateSavingsChart(dailySavings); // Update the chart
 
                 setTimeout(() => { // Simulate a small delay for calculation
                     calculateSavingsBtn.innerHTML = originalButtonText;
@@ -1037,31 +1121,29 @@
                 }, 500);
             });
 
+
             // --- Progress Tracker Logic ---
             const trackProgressBtn = document.getElementById('trackProgress');
             const quitDateInput = document.getElementById('quitDate');
             const progressResultDiv = document.getElementById('progressResult');
-            const daysFreeSpan = document.getElementById('days-free');
-            const hoursFreeSpan = document.getElementById('hours-free');
-            const minutesFreeSpan = document.getElementById('minutes-free');
-            const secondsFreeSpan = document.getElementById('seconds-free');
+            let daysFreeSpan = document.getElementById('days-free');
+            let hoursFreeSpan = document.getElementById('hours-free');
+            let minutesFreeSpan = document.getElementById('minutes-free');
+            let secondsFreeSpan = document.getElementById('seconds-free');
             const healthBenefitsDiv = document.getElementById('healthBenefits');
 
             let progressInterval; // To store the interval ID
 
             function updateProgress() {
                 const quitDateStr = quitDateInput.value;
-                if (!quitDateStr) {
-                    progressResultDiv.classList.add('hidden');
-                    healthBenefitsDiv.classList.add('hidden');
-                    return;
-                }
-
                 const quitDate = new Date(quitDateStr);
                 const now = new Date();
                 const diffMs = now - quitDate;
 
-                if (diffMs < 0) {
+                // Ensure the date is valid and in the past/present
+                if (!quitDateStr || isNaN(quitDate.getTime()) || diffMs < 0) {
+                    // This case should ideally be caught by the button click handler,
+                    // but as a safeguard, hide results if date becomes invalid during interval.
                     progressResultDiv.classList.add('hidden');
                     healthBenefitsDiv.classList.add('hidden');
                     return;
@@ -1072,10 +1154,11 @@
                 const hours = Math.floor(minutes / 60);
                 const days = Math.floor(hours / 24);
 
-                secondsFreeSpan.textContent = seconds % 60;
-                minutesFreeSpan.textContent = minutes % 60;
-                hoursFreeSpan.textContent = hours % 24;
+                // Update the spans
                 daysFreeSpan.textContent = days;
+                hoursFreeSpan.textContent = hours % 24;
+                minutesFreeSpan.textContent = minutes % 60;
+                secondsFreeSpan.textContent = seconds % 60;
 
                 progressResultDiv.classList.remove('hidden');
                 healthBenefitsDiv.classList.remove('hidden');
@@ -1107,21 +1190,77 @@
                 trackProgressBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Tracking...';
                 trackProgressBtn.disabled = true;
 
+                const quitDateStr = quitDateInput.value;
+                const quitDate = new Date(quitDateStr);
+                const now = new Date();
+                const diffMs = now - quitDate;
+
+                // Validate input immediately
+                if (!quitDateStr || isNaN(quitDate.getTime()) || diffMs < 0) {
+                    if (progressInterval) {
+                        clearInterval(progressInterval);
+                    }
+                    progressResultDiv.classList.remove('hidden'); // Show the div to display the error
+                    progressResultDiv.innerHTML = `
+                        <p class="font-lato leading-relaxed text-red-600 text-center">
+                            Please select a valid quit date in the past or present to track your progress.
+                        </p>
+                    `;
+                    healthBenefitsDiv.classList.add('hidden'); // Hide health benefits for invalid input
+                    trackProgressBtn.innerHTML = originalButtonText;
+                    trackProgressBtn.disabled = false;
+                    return; // Exit the function
+                }
+
+                // If input is valid, proceed with setting up the tracker
+                // Reset the content of progressResultDiv to its original structure before starting updates
+                progressResultDiv.innerHTML = `
+                    <p class="mb-3">Time Smoke-Free:</p>
+                    <p class="ml-6"><span id="days-free">0</span> days</p>
+                    <p class="ml-6"><span id="hours-free">0</span> hours</p>
+                    <p class="ml-6"><span id="minutes-free">0</span> minutes</p>
+                    <p class="ml-6"><span id="seconds-free">0</span> seconds</p>
+                    <p class="mt-6 text-center text-base text-gray-600 font-normal">
+                        (Updates every second!)
+                    </p>
+                `;
+                // Re-get the span references because innerHTML was reset
+                daysFreeSpan = document.getElementById('days-free');
+                hoursFreeSpan = document.getElementById('hours-free');
+                minutesFreeSpan = document.getElementById('minutes-free');
+                secondsFreeSpan = document.getElementById('seconds-free');
+
                 if (progressInterval) {
                     clearInterval(progressInterval);
                 }
-                updateProgress();
+                updateProgress(); // Initial call to display immediately
                 progressInterval = setInterval(updateProgress, 1000);
 
-                setTimeout(() => { // Simulate a small delay for tracking
+                setTimeout(() => {
                     trackProgressBtn.innerHTML = originalButtonText;
                     trackProgressBtn.disabled = false;
                 }, 500);
             });
 
-            if (quitDateInput.value) {
-                updateProgress();
+            // Initial call to hide if no date is set on load, or update if date is pre-filled
+            if (!quitDateInput.value) {
+                progressResultDiv.classList.add('hidden');
+                healthBenefitsDiv.classList.add('hidden');
+            } else {
+                // If a date is already present (e.g., from a previous session or pre-filled),
+                // start the tracker immediately on load.
+                const quitDate = new Date(quitDateInput.value);
+                const now = new Date();
+                const diffMs = now - quitDate;
+                if (!isNaN(quitDate.getTime()) && diffMs >= 0) { // Check for valid past/present date
+                    updateProgress();
+                    progressInterval = setInterval(updateProgress, 1000);
+                } else {
+                    progressResultDiv.classList.add('hidden');
+                    healthBenefitsDiv.classList.add('hidden');
+                }
             }
+
 
             // --- Scroll to Top Button Logic ---
             window.onscroll = function() { scrollFunction() };
@@ -1138,183 +1277,133 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
 
-            // --- Gemini API Integration for Personalized Motivation ---
-            const feelingInput = document.getElementById('feelingInput');
+            // --- Client-Side Personalized Motivation (Random Selection) ---
+            const motivationalMessages = [
+                "Every craving you overcome is a step closer to freedom. You've got this!",
+                "Believe in yourself and all that you are. Know that there is something inside you that is greater than any obstacle.",
+                "Your strength is greater than your struggle. Keep pushing forward!",
+                "The journey of a thousand miles begins with a single step. You've already started, keep going!",
+                "You are capable of amazing things. Don't let anything hold you back from a healthier you.",
+                "Remember why you started. Your health, your future, your freedom are worth every effort.",
+                "One day at a time, one step at a time. Celebrate every small victory.",
+                "Quitting smoking is a marathon, not a sprint. Pace yourself, stay consistent, and never give up.",
+                "You're building a new, healthier habit. Be patient and persistent with yourself.",
+                "Imagine your smoke-free future. That vision is your fuel. Keep moving towards it!",
+                "You are stronger than you think. This challenge will reveal your true resilience.",
+                "Every breath you take is a victory. Cherish it and keep going.",
+                "Your body is thanking you with every smoke-free minute. Listen to it.",
+                "The best time to plant a tree was 20 years ago. The second best time is now. The best time to quit smoking is now!",
+                "You are creating a legacy of health for yourself and those you love.",
+                "Let go of what weighs you down and embrace the lightness of a smoke-free life.",
+                "Your future self will thank you for the courage you show today.",
+                "Small steps, big changes. You're making progress, even when it feels tough.",
+                "You have the power to change your story. Write a healthier, happier chapter.",
+                "Don't just quit smoking, quit being controlled by it. Reclaim your power."
+            ];
+
+            const quittingMotivationInput = document.getElementById('quittingMotivationInput');
             const generateMotivationBtn = document.getElementById('generateMotivationBtn');
             const motivationResultDiv = document.getElementById('motivationResult');
             const motivationText = document.getElementById('motivationText');
+            const personalizedGoalDisplay = document.getElementById('personalizedGoalDisplay');
 
-            generateMotivationBtn.addEventListener('click', async function() {
-                const userFeeling = feelingInput.value.trim();
-                if (!userFeeling) {
-                    motivationText.textContent = "Please tell me how you're feeling to get a personalized message.";
-                    motivationResultDiv.classList.remove('hidden');
-                    return;
+            // Load motivation from local storage on page load
+            const savedMotivation = localStorage.getItem('userMotivation');
+            if (savedMotivation) {
+                quittingMotivationInput.value = savedMotivation;
+                personalizedGoalDisplay.textContent = `Your motivation: "${savedMotivation}"`;
+                motivationResultDiv.classList.remove('hidden');
+            }
+
+            generateMotivationBtn.addEventListener('click', function() {
+                const userMotivation = quittingMotivationInput.value.trim();
+                if (userMotivation) {
+                    localStorage.setItem('userMotivation', userMotivation);
+                    personalizedGoalDisplay.textContent = `Your motivation: "${userMotivation}"`;
+                } else {
+                    personalizedGoalDisplay.textContent = ""; // Clear if no input
                 }
 
                 const originalButtonText = generateMotivationBtn.innerHTML;
-                generateMotivationBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Generating...';
+                generateMotivationBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Getting Message...';
+                motivationResultDiv.classList.add('hidden');
+                motivationResultDiv.classList.remove('fade-in');
                 generateMotivationBtn.disabled = true;
-                motivationResultDiv.classList.add('hidden'); // Hide previous result
 
-                try {
-                    let chatHistory = [];
-                    const prompt = `As a supportive guide for a smoking cessation program at a professional health clinic, generate a concise (50-70 words) and empathetic motivational message. The user is currently feeling ${userFeeling}. Focus on acknowledging their feeling, reinforcing their strength, highlighting the positive impact of their journey, and offering gentle encouragement for the next step. Avoid overly casual language.`;
-                    chatHistory.push({ role: "user", parts: [{ text: prompt }] });
-                    const payload = { contents: chatHistory };
-                    const apiKey = ""; // If you want to use models other than gemini-2.5-flash-preview-05-20 or imagen-3.0-generate-002, provide an API key here. Otherwise, leave this as-is.
-                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
-
-                    const response = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-
-                    const result = await response.json();
-                    if (result.candidates && result.candidates.length > 0 &&
-                        result.candidates[0].content && result.candidates[0].content.parts &&
-                        result.candidates[0].content.parts.length > 0) {
-                        const text = result.candidates[0].content.parts[0].text;
-                        motivationText.textContent = text;
-                        motivationResultDiv.classList.remove('hidden');
-                        motivationResultDiv.classList.add('fade-in'); // Add fade-in animation
-                    } else {
-                        motivationText.textContent = "Sorry, I couldn't generate a message right now. Please try again.";
-                        motivationResultDiv.classList.remove('hidden');
-                        motivationResultDiv.classList.add('fade-in'); // Add fade-in animation
-                    }
-                } catch (error) {
-                    console.error("Error generating motivation:", error);
-                    motivationText.textContent = "An error occurred while generating your message. Please try again later.";
+                setTimeout(() => {
+                    const randomIndex = Math.floor(Math.random() * motivationalMessages.length);
+                    motivationText.textContent = motivationalMessages[randomIndex];
                     motivationResultDiv.classList.remove('hidden');
-                    motivationResultDiv.classList.add('fade-in'); // Add fade-in animation
-                } finally {
+                    motivationResultDiv.classList.add('fade-in');
                     generateMotivationBtn.innerHTML = originalButtonText;
                     generateMotivationBtn.disabled = false;
-                }
+                }, 500); // Simulate a small delay
             });
 
-            // --- Gemini API Integration for Quick Craving Buster Tip (Text Only) ---
+            // --- Client-Side Quick Craving Buster Tip (Random Selection) ---
+            const cravingTips = [
+                "Take 10 deep breaths slowly.",
+                "Drink a tall glass of water.",
+                "Go for a brisk 5-minute walk.",
+                "Chew a piece of gum or a healthy snack like carrots.",
+                "Call a friend or family member for a chat.",
+                "Do a quick stretching exercise or some jumping jacks.",
+                "Brush your teeth for a fresh feeling.",
+                "Distract yourself with a quick task or hobby you enjoy.",
+                "Remind yourself why you quit – visualize your healthier future.",
+                "Change your location or activity immediately.",
+                "Listen to your favorite song to shift your focus.",
+                "Practice mindfulness for one minute.",
+                "Do a quick puzzle or brain game.",
+                "Write down your feelings in a journal.",
+                "Clean something small and quick, like your desk.",
+                "Take a warm shower or bath to relax.",
+                "Avoid alcohol and caffeine, which can trigger cravings.",
+                "Visualize the toxins leaving your body.",
+                "Squeeze a stress ball for a few minutes.",
+                "Plan your next meal or healthy snack."
+            ];
+
             const generateCravingTipBtn = document.getElementById('generateCravingTipBtn');
             const cravingTipDisplay = document.getElementById('cravingTipDisplay');
-            const cravingTipTextElement = document.getElementById('cravingTipText'); // Renamed to avoid conflict
+            const cravingTipTextElement = document.getElementById('cravingTipText');
 
-            generateCravingTipBtn.addEventListener('click', async function() {
+            generateCravingTipBtn.addEventListener('click', function() {
                 const originalButtonText = generateCravingTipBtn.innerHTML;
-                generateCravingTipBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Generating Tip...';
-                cravingTipDisplay.classList.add('hidden'); // Hide previous tip
-                cravingTipDisplay.classList.remove('fade-in'); // Remove animation class for re-trigger
+                generateCravingTipBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Getting Tip...';
+                cravingTipDisplay.classList.add('hidden');
+                cravingTipDisplay.classList.remove('fade-in');
                 generateCravingTipBtn.disabled = true;
 
-                try {
-                    let chatHistory = [];
-                    const prompt = "Generate a single, very brief (5-10 words), actionable coping strategy for a sudden smoking craving. The tone should be calm and reassuring. Examples: 'Drink a glass of water slowly.' or 'Go for a brisk walk.' or 'Practice deep breathing for a minute.'";
-                    chatHistory.push({ role: "user", parts: [{ text: prompt }] });
-                    const payload = { contents: chatHistory };
-                    const apiKey = ""; // Leave as-is
-                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
-
-                    const response = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-
-                    const result = await response.json();
-                    if (result.candidates && result.candidates.length > 0 &&
-                        result.candidates[0].content && result.candidates[0].content.parts &&
-                        result.candidates[0].content.parts.length > 0) {
-                        const text = result.candidates[0].content.parts[0].text;
-                        cravingTipTextElement.textContent = text;
-                        cravingTipDisplay.classList.remove('hidden');
-                        cravingTipDisplay.classList.add('fade-in'); // Add fade-in animation
-                    } else {
-                        cravingTipTextElement.textContent = "Sorry, I couldn't generate a tip right now. Please try again.";
-                        cravingTipDisplay.classList.remove('hidden');
-                        cravingTipDisplay.classList.add('fade-in'); // Add fade-in animation
-                    }
-                } catch (error) {
-                    console.error("Error generating craving tip:", error);
-                    cravingTipTextElement.textContent = "An error occurred while generating the tip. Please try again later.";
+                setTimeout(() => {
+                    const randomIndex = Math.floor(Math.random() * cravingTips.length);
+                    cravingTipTextElement.textContent = cravingTips[randomIndex];
                     cravingTipDisplay.classList.remove('hidden');
-                    cravingTipDisplay.classList.add('fade-in'); // Add fade-in animation
-                } finally {
+                    cravingTipDisplay.classList.add('fade-in');
                     generateCravingTipBtn.innerHTML = originalButtonText;
                     generateCravingTipBtn.disabled = false;
-                }
+                }, 500); // Simulate a small delay
             });
 
-            // --- Gemini API Integration for Customized Quit Plan Generator ---
-            const generateQuitPlanBtn = document.getElementById('generateQuitPlanBtn');
-            const packsPerDayQuitPlanInput = document.getElementById('packsPerDayQuitPlan');
-            const yearsSmokingInput = document.getElementById('yearsSmoking');
-            const mainTriggersInput = document.getElementById('mainTriggers');
-            const preferredMethodSelect = document.getElementById('preferredMethod');
+            // --- Client-Side Customized Quit Plan (Static Guide) ---
+            const showQuitPlanGuideBtn = document.getElementById('showQuitPlanGuideBtn');
             const quitPlanResultDiv = document.getElementById('quitPlanResult');
-            const quitPlanText = document.getElementById('quitPlanText');
 
-            generateQuitPlanBtn.addEventListener('click', async function() {
-                const packsPerDay = packsPerDayQuitPlanInput.value;
-                const yearsSmoking = yearsSmokingInput.value;
-                const mainTriggers = mainTriggersInput.value.trim();
-                const preferredMethod = preferredMethodSelect.value;
-
-                if (!packsPerDay || !yearsSmoking || !mainTriggers) {
-                    quitPlanText.textContent = "Please fill in all fields to generate your personalized quit plan.";
-                    quitPlanResultDiv.classList.remove('hidden');
-                    return;
-                }
-
-                const originalButtonText = generateQuitPlanBtn.innerHTML;
-                generateQuitPlanBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Generating Plan...';
-                generateQuitPlanBtn.disabled = true;
+            showQuitPlanGuideBtn.addEventListener('click', function() {
+                const originalButtonText = showQuitPlanGuideBtn.innerHTML;
+                showQuitPlanGuideBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Loading Guide...';
                 quitPlanResultDiv.classList.add('hidden');
+                quitPlanResultDiv.classList.remove('fade-in');
+                showQuitPlanGuideBtn.disabled = true;
 
-                try {
-                    let chatHistory = [];
-                    const prompt = `Generate a personalized, step-by-step smoking quit plan (around 150-200 words) for a user based on the following details:
-                    - Current smoking: ${packsPerDay} packs per day
-                    - Years smoking: ${yearsSmoking} years
-                    - Main triggers: ${mainTriggers}
-                    - Preferred quitting method: ${preferredMethod}
-
-                    The plan should be encouraging, realistic, and provide actionable steps. Include sections like "Immediate Steps," "Managing Triggers," "Long-Term Strategies," and "Staying Motivated." Maintain a supportive and professional tone.`;
-
-                    chatHistory.push({ role: "user", parts: [{ text: prompt }] });
-                    const payload = { contents: chatHistory };
-                    const apiKey = "";
-                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
-
-                    const response = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-
-                    const result = await response.json();
-                    if (result.candidates && result.candidates.length > 0 &&
-                        result.candidates[0].content && result.candidates[0].content.parts &&
-                        result.candidates[0].content.parts.length > 0) {
-                        const text = result.candidates[0].content.parts[0].text;
-                        quitPlanText.textContent = text;
-                        quitPlanResultDiv.classList.remove('hidden');
-                        quitPlanResultDiv.classList.add('fade-in');
-                    } else {
-                        quitPlanText.textContent = "Sorry, I couldn't generate a quit plan right now. Please try again.";
-                        quitPlanResultDiv.classList.remove('hidden');
-                        quitPlanResultDiv.classList.add('fade-in');
-                    }
-                } catch (error) {
-                    console.error("Error generating quit plan:", error);
-                    quitPlanText.textContent = "An error occurred while generating your quit plan. Please try again later.";
+                setTimeout(() => {
                     quitPlanResultDiv.classList.remove('hidden');
                     quitPlanResultDiv.classList.add('fade-in');
-                } finally {
-                    generateQuitPlanBtn.innerHTML = originalButtonText;
-                    generateQuitPlanBtn.disabled = false;
-                }
+                    showQuitPlanGuideBtn.innerHTML = originalButtonText;
+                    showQuitPlanGuideBtn.disabled = false;
+                }, 500); // Simulate a small delay
             });
+
 
             // --- Floating Chatbot Logic ---
             chatbotToggleButton.addEventListener('click', function() {
@@ -1332,6 +1421,71 @@
                 chatbotToggleButton.style.zIndex = '101'; // Ensure button is on top when closed
             });
 
+            // Rule-based chatbot responses
+            const chatbotRules = [
+                {
+                    keywords: ["hello", "hi", "hey", "greetings"],
+                    response: "Hello there! I'm your SmokeFreeWits Quit Coach. How can I help you today?"
+                },
+                {
+                    keywords: ["quit smoking", "how to quit", "stop smoking", "quitting"],
+                    response: "Quitting smoking is a fantastic goal! You can check out our 'Daily Game Plan to Quit' section for actionable steps, or ask me about craving management."
+                },
+                {
+                    keywords: ["craving", "craving help", "urge", "how to manage cravings", "dealing with cravings"],
+                    response: "Cravings are tough, but they pass! Try drinking water, going for a quick walk, or practicing deep breathing. Our 'Craving Management' section has more tips and tricks!"
+                },
+                {
+                    keywords: ["benefits", "why quit", "what happens when i quit", "health benefits"],
+                    response: "Quitting has amazing benefits! Your body starts recovering in minutes, you save money, and you'll feel more energetic. Check out 'Why Kick the Habit?' section for all the details."
+                },
+                {
+                    keywords: ["support", "help", "contact", "who can help"],
+                    response: "We're here for you! You can find support numbers and contact details in our 'Get In Touch' section. Remember, you're not alone in this journey. You can also talk to friends, family, or join a support group."
+                },
+                {
+                    keywords: ["calculator", "savings", "money", "cost"],
+                    response: "Want to see how much money you'll save? Head over to our 'Your Smoke-Free Progress & Savings Dashboard' section and use the calculator! It's quite eye-opening."
+                },
+                {
+                    keywords: ["plan", "quit plan", "my plan", "create plan"],
+                    response: "To get a personalized quit plan guide, visit the 'Crafting Your Personalized Quit Plan' section. It provides a step-by-step guide to help you build your own effective plan!"
+                },
+                {
+                    keywords: ["progress", "tracker", "how am i doing"],
+                    response: "You can track your smoke-free progress in the 'Your Smoke-Free Progress & Savings Dashboard' section. Just enter your quit date and watch the time add up!"
+                },
+                {
+                    keywords: ["faq", "questions"],
+                    response: "Got questions? Our 'Frequently Asked Questions' section covers common concerns about quitting smoking. Take a look!"
+                },
+                {
+                    keywords: ["visual guides", "videos"],
+                    response: "We have some helpful videos! Check out the 'Visual Guides' section for educational content on quitting, managing cravings, and what happens when you quit."
+                },
+                {
+                    keywords: ["relapse", "slip up"],
+                    response: "A slip-up isn't a failure, it's a learning opportunity. Don't let it derail your journey! Learn from what happened and get back on track immediately. You've got this!"
+                },
+                {
+                    keywords: ["nicotine replacement", "nrt", "medication"],
+                    response: "Nicotine Replacement Therapy (NRT) and certain medications can be very helpful. It's best to discuss these options with a healthcare professional to find what's right for you."
+                },
+                {
+                    keywords: ["thank you", "thanks", "appreciate"],
+                    response: "You're very welcome! Keep up the great work on your smoke-free journey. We're here to support you."
+                },
+                {
+                    keywords: ["stress", "anxiety"],
+                    response: "Stress can be a big trigger. Try deep breathing exercises, a quick walk, or listen to calming music. Finding new ways to cope with stress is key to staying smoke-free."
+                },
+                {
+                    keywords: ["food", "eating", "weight gain"],
+                    response: "It's common to feel hungrier when quitting. Keep healthy snacks on hand like fruits, veggies, or gum. Focus on small, healthy changes to manage appetite."
+                }
+            ];
+
+            // Initial chatbot history
             let chatbotHistory = [{ role: "model", parts: [{ text: "Hi there! I'm your SmokeFreeWits Quit Coach. How can I support you today?" }] }];
 
             // Function to add a message to the chat display
@@ -1344,7 +1498,7 @@
             }
 
             // Function to handle sending messages from chatbot
-            sendMessageBtn.addEventListener('click', async function() {
+            sendMessageBtn.addEventListener('click', function() {
                 const userMessage = chatInput.value.trim();
                 if (!userMessage) return;
 
@@ -1354,47 +1508,23 @@
                 // Add user message to history
                 chatbotHistory.push({ role: "user", parts: [{ text: userMessage }] });
 
-                // Add a temporary loading message
-                const loadingMessageBubble = document.createElement('div');
-                loadingMessageBubble.classList.add('message-bubble', 'message-loading');
-                loadingMessageBubble.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Thinking...';
-                chatMessagesDiv.appendChild(loadingMessageBubble);
-                chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+                let aiResponse = "I'm not sure I understand. Can you please rephrase or ask about quitting, cravings, benefits, support, or your quit plan?"; // Default response
 
-                sendMessageBtn.disabled = true; // Disable button while loading
+                const lowerCaseUserMessage = userMessage.toLowerCase();
 
-                try {
-                    const payload = { contents: chatbotHistory };
-                    const apiKey = "";
-                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
-
-                    const response = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-
-                    const result = await response.json();
-                    chatMessagesDiv.removeChild(loadingMessageBubble); // Remove loading message
-
-                    if (result.candidates && result.candidates.length > 0 &&
-                        result.candidates[0].content && result.candidates[0].content.parts &&
-                        result.candidates[0].content.parts.length > 0) {
-                        const aiResponse = result.candidates[0].content.parts[0].text;
-                        addChatbotMessageToChat(aiResponse, 'message-ai');
-                        chatbotHistory.push({ role: "model", parts: [{ text: aiResponse }] }); // Add AI response to history
-                    } else {
-                        addChatbotMessageToChat("I'm sorry, I couldn't process that. Could you please rephrase?", 'message-ai');
-                        chatbotHistory.push({ role: "model", parts: [{ text: "I'm sorry, I couldn't process that. Could you please rephrase?" }] });
+                for (const rule of chatbotRules) {
+                    const matchedKeyword = rule.keywords.find(keyword => lowerCaseUserMessage.includes(keyword));
+                    if (matchedKeyword) {
+                        aiResponse = rule.response;
+                        break;
                     }
-                } catch (error) {
-                    console.error("Error communicating with Quit Coach:", error);
-                    chatMessagesDiv.removeChild(loadingMessageBubble); // Remove loading message
-                    addChatbotMessageToChat("An error occurred. Please try again later.", 'message-ai');
-                    chatbotHistory.push({ role: "model", parts: [{ text: "An error occurred. Please try again later." }] });
-                } finally {
-                    sendMessageBtn.disabled = false; // Re-enable button
                 }
+
+                // Simulate a small delay for the AI response to appear more natural
+                setTimeout(() => {
+                    addChatbotMessageToChat(aiResponse, 'message-ai');
+                    chatbotHistory.push({ role: "model", parts: [{ text: aiResponse }] });
+                }, 500); // 0.5 second delay
             });
 
             chatInput.addEventListener('keypress', function(e) {
